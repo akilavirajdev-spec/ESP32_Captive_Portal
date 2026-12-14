@@ -1,31 +1,30 @@
+# ESP32 Captive Portal – Basketball Goal Counter
 
-# ESP32-Captive-Portal
+An ESP32-S3 based Basketball Goal Counter using an HC-SR04 Ultrasonic Sensor and a Wi-Fi Captive Portal.
 
-An ESP32-S3 based Wi-Fi Captive Portal project developed using Arduino IDE.
+## Project Overview
 
-## About the Project
+This project detects basketball movement using an ultrasonic sensor and automatically counts detected basketball passages.
 
-This project creates a Wi-Fi Access Point using an ESP32 board.
-
-Users can connect to the ESP32 Wi-Fi network and access a web-based control panel using a browser.
+The ESP32 hosts a Wi-Fi Access Point and provides a web-based dashboard to display the total goal count.
 
 ## Features
 
 - Wi-Fi Access Point
 - Captive Portal
-- Web-based Control Panel
-- LED ON/OFF Control
-- Mobile-friendly Interface
-- DNS Server
-- HTTP Web Server
+- HC-SR04 Ultrasonic Sensor
+- Automatic Basketball Detection
+- Automatic Goal Counting
+- Live Goal Count Display
+- Web-based Reset Button
 
 ## Hardware Requirements
 
-- ESP32-S3 Development Board
-- USB Cable
-- Computer
-- Smartphone or Laptop
-- LED (optional external LED)
+- ESP32-S3 N16R8
+- HC-SR04 Ultrasonic Sensor
+- 1kΩ Resistor
+- 2kΩ Resistor
+- Jumper Wires
 
 ## Software Requirements
 
@@ -35,45 +34,47 @@ Users can connect to the ESP32 Wi-Fi network and access a web-based control pane
 - WebServer Library
 - DNSServer Library
 
+## Pin Configuration
+
+| Component | ESP32 Pin |
+|---|---|
+| Sensor TRIG | GPIO 5 |
+| Sensor ECHO | GPIO 18 (Voltage Divider) |
+| Sensor VCC | 5V / VIN |
+| Sensor GND | GND |
+
+## Working Principle
+
+1. The ultrasonic sensor measures the distance.
+2. When an object is detected within 7 cm, the ESP32 records the detection.
+3. When the object leaves the detection area, the goal counter increases by one.
+4. The web dashboard displays the updated count.
+5. Users can reset the counter through the web interface.
+
 ## Wi-Fi Configuration
 
 | Setting | Value |
 |---|---|
-| Wi-Fi Name | ESP32-Portal |
+| Wi-Fi Name | Basketball-Counter |
 | Password | 12345678 |
 | IP Address | 192.168.4.1 |
 
-## Installation
+## Version History
 
-1. Install Arduino IDE.
-2. Install the ESP32 Board Package.
-3. Open ESP32-Captive-Portal.ino.
-4. Select the correct ESP32 board.
-5. Connect the ESP32 using USB.
-6. Upload the code.
-7. Connect your phone to ESP32-Portal.
-8. Open http://192.168.4.1 in a browser.
+- Version 1.0 – Initial ESP32 LED Captive Portal.
+- Version 2.0 – Basketball Goal Counter with Ultrasonic Sensor.
 
 ## Technologies Used
 
 - C++
 - Arduino IDE
+- ESP32
 - HTML
 - CSS
+- JavaScript
 - Wi-Fi
-- DNS
-- HTTP
-
-## Project Status
-
-Version: 1.0
-
-Status: Initial Development
+- Ultrasonic Sensor
 
 ## Author
 
 Akila Viraj
-
----
-
-More features will be added in future updates.
